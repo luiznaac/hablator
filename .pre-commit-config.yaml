@@ -21,3 +21,9 @@ repos:
         language: system
         files: ^frontend/
         pass_filenames: false
+      - id: test-tools
+        name: test (tools dependabot)
+        entry: sh -c 'node --test tools/dependabot/*.test.mjs'
+        language: system
+        files: ^tools/dependabot/.*\.mjs$
+        pass_filenames: false
