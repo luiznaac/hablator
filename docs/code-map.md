@@ -39,8 +39,8 @@ cross-lane seam; each lane's own map carries its module detail.
 
 ### `docs/` — the doc set
 **Purpose**: the reserved documentation layout and the flat topical docs.
-**Files**: `docs/code-map.md`; `docs/adr/`; `docs/runbooks/`; `docs/assets/`; `docs/deploy-cutover.md`; `docs/ntfy-provisioning.md`
-**Seam(s)**: the layout is fixed by the family documentation standard — `code-map.md`, `adr/`, `assets/`, `runbooks/`, `research/` are the only reserved paths and every other doc is flat. The README's `## Docs` is the single index; this map is linked from the root `AGENTS.md`.
+**Files**: `docs/code-map.md`; `docs/adr/`; `docs/runbooks/`; `docs/acceptance/`; `docs/assets/`; `docs/deploy-cutover.md`; `docs/ntfy-provisioning.md`
+**Seam(s)**: prose docs follow the family documentation standard — `code-map.md`, `adr/`, `assets/`, `runbooks/`, `research/` are its reserved paths and every other prose doc is flat — while `acceptance/` holds the spec-mandated dependency-smoke manifest the `dependency-update-triage` flow runs: a machine artifact, not a prose doc. The README's `## Docs` is the single index; this map is linked from the root `AGENTS.md`.
 
 ## Entry points
 

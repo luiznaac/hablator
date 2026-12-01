@@ -1,8 +1,8 @@
 # hablator acceptance runbook
 
 Bootstrap only: one section per service, in start order. Assertions live in the validation
-manifest, never here; the acceptance browser surface launches its own Chromium, so nothing in this
-file boots a browser.
+manifest ([docs/acceptance/dependency-smoke.json](../acceptance/dependency-smoke.json)), never here;
+the acceptance browser surface launches its own Chromium, so nothing in this file boots a browser.
 
 ## Setup context
 
