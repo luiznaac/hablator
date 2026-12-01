@@ -52,6 +52,16 @@ that stack, drives the API over HTTP and the SPA through the browser surface, th
 **Runbook**: [docs/runbooks/acceptance.md](docs/runbooks/acceptance.md) — the bootstrap-only
 per-service `start`/`ready`/`stop` commands, in start order.
 
+**Validation manifest**: [docs/acceptance/dependency-smoke.json](docs/acceptance/dependency-smoke.json)
+— the dependency-update smoke. Against the runbook stack (mailgun stub, `APP_ENV=test`) it drives
+the console through send email → history, then the stub's first-attempt `500` → Retry, asserting the
+delivery flips to succeeded. Run it with the `self-served-acceptance` skill over this runbook.
+
+**Declared gap — push/ntfy**: push is not covered by the smoke. There is no offline ntfy path — an
+unconfigured push channel answers `422` and configuring it needs a reachable `NTFY__BASE_URL` — so a
+dependency bump that only touches the push provider is not regression-gated here. The manifest
+covers the email path only, deliberately.
+
 ## Scaffold lineage
 
 Each lane is a project instantiated from `environments` by `tools/new-project.mjs` and grafted here; the lineage pins live in `.salgadinhos/backend.yml` (`python` scaffold) and `.salgadinhos/frontend.yml` (`react` scaffold), advanced only by `template-propagate`. Don't hand-copy or hand-rename scaffold files.

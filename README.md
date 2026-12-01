@@ -61,6 +61,7 @@ The hub is the family's single outbound channel: sibling projects call it instea
 - [Coding standards — React lane](frontend/CODING_STANDARDS.md) — open it when writing React/TypeScript idioms the tooling does not enforce.
 - [Decisions](docs/adr/) — open it when you need the reasoning behind an irreversible choice.
 - [Acceptance runbook](docs/runbooks/acceptance.md) — open it to boot the stack the way acceptance does.
+- [Dependency-smoke manifest](docs/acceptance/dependency-smoke.json) — open it to see the send → history and fail → retry acceptance intents.
 - [Docker runbook](docs/runbooks/docker.md) — open it to build the image or publish it.
 - [Deploy cutover](docs/deploy-cutover.md) — open it when the `iac` stack moves to the combined image.
 - [ntfy provisioning checklist](docs/ntfy-provisioning.md) — open it when standing up the push provider.

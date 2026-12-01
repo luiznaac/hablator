@@ -1,0 +1,324 @@
+{
+  "manifest_version": 2,
+  "runbook": "docs/runbooks/acceptance.md",
+  "start_url": "http://localhost:8143/",
+  "intents": [
+    {
+      "id": "api-auth-required",
+      "surface": "HTTP",
+      "intent": "GET /notifications on the api service (8140) without a Bearer answers 401, so the request cannot be satisfied by the open GET of the mailgun stub",
+      "anchor": {
+        "method": "GET",
+        "path": "/notifications"
+      },
+      "expect": {
+        "status": 401
+      }
+    },
+    {
+      "id": "console-loads",
+      "surface": "Browser",
+      "intent": "the debug console renders its panels",
+      "anchor": {
+        "by": "role",
+        "role": "heading",
+        "name": "Channels"
+      },
+      "expect": {
+        "visible": true
+      }
+    },
+    {
+      "id": "console-healthy",
+      "surface": "Browser",
+      "intent": "the health panel shows a healthy check",
+      "anchor": {
+        "by": "text",
+        "text": "healthy",
+        "exact": true
+      },
+      "expect": {
+        "visible": true
+      }
+    },
+    {
+      "id": "console-channels-through-proxy",
+      "surface": "Browser",
+      "intent": "the authenticated /channels list loads through the /api proxy, proving the Bearer token is injected",
+      "anchor": {
+        "by": "text",
+        "text": "unconfigured",
+        "exact": true
+      },
+      "expect": {
+        "visible": true
+      }
+    },
+    {
+      "id": "send-ok-subject",
+      "surface": "Browser",
+      "intent": "fill the send form subject for a delivery that succeeds",
+      "anchor": {
+        "by": "label",
+        "label": "subject",
+        "exact": true
+      },
+      "expect": {
+        "visible": true,
+        "enabled": true
+      },
+      "action": {
+        "type": "fill",
+        "value": "dependency-smoke send ok"
+      }
+    },
+    {
+      "id": "send-ok-body",
+      "surface": "Browser",
+      "intent": "fill the send form body",
+      "anchor": {
+        "by": "label",
+        "label": "body",
+        "exact": true
+      },
+      "expect": {
+        "visible": true,
+        "enabled": true
+      },
+      "action": {
+        "type": "fill",
+        "value": "dependency-smoke body"
+      }
+    },
+    {
+      "id": "send-ok-recipient",
+      "surface": "Browser",
+      "intent": "fill the email recipient the stub accepts",
+      "anchor": {
+        "by": "label",
+        "label": "email recipient",
+        "exact": true
+      },
+      "expect": {
+        "visible": true,
+        "enabled": true
+      },
+      "action": {
+        "type": "fill",
+        "value": "smoke@example.com"
+      }
+    },
+    {
+      "id": "send-ok-submit",
+      "surface": "Browser",
+      "intent": "sending an email creates a succeeded notification visible in history",
+      "anchor": {
+        "by": "role",
+        "role": "button",
+        "name": "Send",
+        "exact": true
+      },
+      "expect": {
+        "visible": true,
+        "enabled": true
+      },
+      "action": {
+        "type": "click"
+      },
+      "after": {
+        "anchor": {
+          "by": "css",
+          "selector": "li:has-text('dependency-smoke send ok'):has-text('succeeded')"
+        },
+        "expect": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "id": "history-ok-row",
+      "surface": "Browser",
+      "intent": "the sent email appears in the notification history",
+      "anchor": {
+        "by": "css",
+        "selector": "li:has-text('dependency-smoke send ok')"
+      },
+      "expect": {
+        "visible": true
+      }
+    },
+    {
+      "id": "send-fail-subject",
+      "surface": "Browser",
+      "intent": "fill the send form subject for a delivery the stub fails once",
+      "anchor": {
+        "by": "label",
+        "label": "subject",
+        "exact": true
+      },
+      "expect": {
+        "visible": true,
+        "enabled": true
+      },
+      "action": {
+        "type": "fill",
+        "value": "dependency-smoke send fail"
+      }
+    },
+    {
+      "id": "send-fail-body",
+      "surface": "Browser",
+      "intent": "fill the send form body",
+      "anchor": {
+        "by": "label",
+        "label": "body",
+        "exact": true
+      },
+      "expect": {
+        "visible": true,
+        "enabled": true
+      },
+      "action": {
+        "type": "fill",
+        "value": "dependency-smoke body"
+      }
+    },
+    {
+      "id": "send-fail-recipient",
+      "surface": "Browser",
+      "intent": "fill a recipient the mailgun stub answers 500 the first time",
+      "anchor": {
+        "by": "label",
+        "label": "email recipient",
+        "exact": true
+      },
+      "expect": {
+        "visible": true,
+        "enabled": true
+      },
+      "action": {
+        "type": "fill",
+        "value": "fail@example.com"
+      }
+    },
+    {
+      "id": "send-fail-submit",
+      "surface": "Browser",
+      "intent": "the stub's first-attempt 500 surfaces as a failed notification in history",
+      "anchor": {
+        "by": "role",
+        "role": "button",
+        "name": "Send",
+        "exact": true
+      },
+      "expect": {
+        "visible": true,
+        "enabled": true
+      },
+      "action": {
+        "type": "click"
+      },
+      "after": {
+        "anchor": {
+          "by": "css",
+          "selector": "li:has-text('dependency-smoke send fail'):has-text('failed')"
+        },
+        "expect": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "id": "history-fail-row-expand",
+      "surface": "Browser",
+      "intent": "expanding the failed notification reveals a Retry action for the retriable delivery",
+      "anchor": {
+        "by": "css",
+        "selector": "li:has-text('dependency-smoke send fail') > button"
+      },
+      "expect": {
+        "visible": true,
+        "enabled": true
+      },
+      "action": {
+        "type": "click"
+      },
+      "after": {
+        "anchor": {
+          "by": "role",
+          "role": "button",
+          "name": "Retry"
+        },
+        "expect": {
+          "visible": true,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "retry-failed-delivery",
+      "surface": "Browser",
+      "intent": "retrying the failed delivery succeeds and the Retry action disappears",
+      "anchor": {
+        "by": "role",
+        "role": "button",
+        "name": "Retry"
+      },
+      "expect": {
+        "visible": true,
+        "enabled": true
+      },
+      "action": {
+        "type": "click"
+      },
+      "after": {
+        "anchor": {
+          "by": "role",
+          "role": "button",
+          "name": "Retry"
+        },
+        "expect": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "history-fail-row-collapse",
+      "surface": "Browser",
+      "intent": "collapsing the notification leaves only its history summary, so the status chip is what the next intent reads",
+      "anchor": {
+        "by": "css",
+        "selector": "li:has-text('dependency-smoke send fail') > button"
+      },
+      "expect": {
+        "visible": true,
+        "enabled": true
+      },
+      "action": {
+        "type": "click"
+      },
+      "after": {
+        "anchor": {
+          "by": "role",
+          "role": "button",
+          "name": "Retry"
+        },
+        "expect": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "history-retried-row-succeeded",
+      "surface": "Browser",
+      "intent": "the retried notification's history summary now reads succeeded",
+      "anchor": {
+        "by": "css",
+        "selector": "li:has-text('dependency-smoke send fail'):has-text('succeeded')"
+      },
+      "expect": {
+        "visible": true
+      }
+    }
+  ]
+}
