@@ -71,3 +71,8 @@ jobs:
       # The vendored dependency-update policy (tools/dependabot/, from salgadinhos) has no other
       # gate here: the lane jobs above cover backend and frontend only.
       - run: node --test tools/dependabot/*.test.mjs
+
+      # The vendored acceptance-manifest validator (tools/acceptance/, from salgadinhos) rejects a
+      # malformed docs/acceptance/dependency-smoke.json here, before any acceptance run boots: it
+      # validates against the browser-capability schema and boots nothing.
+      - run: node --test tools/acceptance/*.test.mjs
