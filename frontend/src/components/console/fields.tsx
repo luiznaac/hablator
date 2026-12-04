@@ -1,4 +1,4 @@
-import { type ReactElement, type ReactNode, cloneElement, useId } from "react";
+import { cloneElement, type ReactElement, type ReactNode, useId } from "react";
 
 const inputClass =
   "w-full rounded border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-sky-500 focus:outline-none";
@@ -10,7 +10,10 @@ const inputClass =
 export function Field({
   label,
   children,
-}: { label: string; children: ReactElement<{ id?: string }> }) {
+}: {
+  label: string;
+  children: ReactElement<{ id?: string }>;
+}) {
   const id = useId();
   return (
     <div className="block space-y-1">

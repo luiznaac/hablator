@@ -1,9 +1,9 @@
 import { type FormEvent, useState } from "react";
 import { useChannels, useDisableChannel, useSaveChannel } from "../../api/queries.ts";
 import type { Channel, ChannelConfigResponse } from "../../api/types.ts";
-import { Panel } from "../../components/Panel.tsx";
 import { ChannelTag } from "../../components/console/atoms.tsx";
 import { Field, Notice, TextInput } from "../../components/console/fields.tsx";
+import { Panel } from "../../components/Panel.tsx";
 import { formatApiError } from "../../lib/errors.ts";
 import { formatTimestamp, summarizeChannelConfig } from "../../lib/format.ts";
 import { parsePriority, splitCommaList } from "../../lib/values.ts";

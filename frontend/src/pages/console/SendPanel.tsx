@@ -1,7 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { useSendNotification } from "../../api/queries.ts";
 import type { NotificationDetailResponse } from "../../api/types.ts";
-import { Panel } from "../../components/Panel.tsx";
 import {
   ChannelToggle,
   Field,
@@ -9,9 +8,10 @@ import {
   TextArea,
   TextInput,
 } from "../../components/console/fields.tsx";
+import { Panel } from "../../components/Panel.tsx";
 import {
-  type ComposeForm,
   buildNotificationRequest,
+  type ComposeForm,
   emptyComposeForm,
   validateCompose,
 } from "../../lib/compose.ts";

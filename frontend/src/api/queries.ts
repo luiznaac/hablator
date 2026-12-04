@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { type HistoryFilters, buildHistoryQuery } from "../lib/history.ts";
+import { buildHistoryQuery, type HistoryFilters } from "../lib/history.ts";
 import { api } from "./client.ts";
 import type { Channel, ChannelConfigRequestDTO, NotificationRequestDTO } from "./types.ts";
 
