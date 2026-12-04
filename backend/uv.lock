@@ -847,7 +847,7 @@ dev = [
 requires-dist = [
     { name = "alembic", specifier = ">=1.13" },
     { name = "anyio", specifier = ">=4.7" },
-    { name = "asyncmy", specifier = ">=0.2.10" },
+    { name = "asyncmy", specifier = ">=0.2.18" },
     { name = "fastapi", specifier = ">=0.118" },
     { name = "httpx", specifier = ">=0.28" },
     { name = "opentelemetry-api", specifier = ">=1.45.2" },
