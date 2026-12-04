@@ -1,7 +1,7 @@
 import { useHealth } from "../../api/queries.ts";
-import { Panel } from "../../components/Panel.tsx";
 import { StatusDot } from "../../components/console/atoms.tsx";
 import { Notice } from "../../components/console/fields.tsx";
+import { Panel } from "../../components/Panel.tsx";
 import { formatApiError } from "../../lib/errors.ts";
 import { formatHealthStatus, formatTimestamp } from "../../lib/format.ts";
 
