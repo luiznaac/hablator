@@ -25,14 +25,13 @@
     "@types/node": "^22.10.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.0.2",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.3.1",
     "tailwindcss": "^4.0.0",
     "typescript": "~7.0.2",
-    "vite": "^6.0.5",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
   "allowScripts": {
-    "@biomejs/biome@2.6.8": true,
-    "esbuild@0.25.12": true
+    "@biomejs/biome@2.6.8": true
   }
 }
