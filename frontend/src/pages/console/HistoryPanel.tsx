@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { useNotification, useNotifications, useRetryDelivery } from "../../api/queries.ts";
 import type { Channel, DeliveryResponse, NotificationStatus } from "../../api/types.ts";
-import { Panel } from "../../components/Panel.tsx";
 import { ChannelTag, StatusChip, StatusDot } from "../../components/console/atoms.tsx";
 import { Notice } from "../../components/console/fields.tsx";
+import { Panel } from "../../components/Panel.tsx";
 import { formatApiError } from "../../lib/errors.ts";
 import { formatStatus, formatTimeAgo, formatTimestamp } from "../../lib/format.ts";
 import {
-  HISTORY_PAGE_SIZE,
-  type HistoryFilters,
   canRetry,
   defaultHistoryFilters,
+  HISTORY_PAGE_SIZE,
+  type HistoryFilters,
   pageCount,
 } from "../../lib/history.ts";
 
