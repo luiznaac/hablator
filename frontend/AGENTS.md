@@ -1,6 +1,6 @@
 # AGENTS.md — React scaffold
 
-A starter skeleton for a project frontend, the same stack as chameidor/portfolio-2/label-follower/ shougong's `frontend/`: **React 19, Vite 6, TypeScript 5.7, Tailwind v4, `@tanstack/react-query` v5, `react-router-dom` v7**. One vertical slice implemented end-to-end — the health check, calling `GET /health` through the typed client — same idea as the `kotlin`/`python` scaffolds' worked example. Keep it intact; it's the reference for "how do I wire a new API call through every layer" (client → query hook → page). In this project the slice lives in the console's `HealthPanel`; the scaffold's demo dashboard was replaced by the three-pane debug console.
+A starter skeleton for a project frontend, the same stack as chameidor/portfolio-2/label-follower/ shougong's `frontend/`: **React 19, Vite 8, TypeScript 5.7, Tailwind v4, `@tanstack/react-query` v5, `react-router-dom` v7**. One vertical slice implemented end-to-end — the health check, calling `GET /health` through the typed client — same idea as the `kotlin`/`python` scaffolds' worked example. Keep it intact; it's the reference for "how do I wire a new API call through every layer" (client → query hook → page). In this project the slice lives in the console's `HealthPanel`; the scaffold's demo dashboard was replaced by the three-pane debug console.
 
 Unlike the four generated frontends today, this scaffold ships with **Biome (lint+format) and Vitest wired up from the start** — drift detection in `environments` reports when that has been ported back into them.
 
