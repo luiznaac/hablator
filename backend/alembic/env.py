@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 # new one whenever a new persistence/<feature>/entity.py is added.
 from hablator.persistence.channel.entity import ProviderConfigEntity, RetryPolicyEntity  # noqa: F401
 from hablator.persistence.configuration.base import Base
+from hablator.persistence.configuration.database import mysql_connect_args
 from hablator.persistence.notification.entity import (  # noqa: F401
     AttemptEntity,
     DeliveryEntity,
@@ -85,6 +86,7 @@ async def run_migrations_online() -> None:
     connectable = async_engine_from_config(
         {"sqlalchemy.url": _mysql_url()},
         prefix="sqlalchemy.",
+        connect_args=mysql_connect_args(),
     )
 
     async with connectable.connect() as connection:
