@@ -107,7 +107,7 @@ class NotificationRepository:
         statement = sqlalchemy.select(
             sqlalchemy.func.coalesce(sqlalchemy.func.max(AttemptEntity.attempt_number), 0) + 1
         ).where(AttemptEntity.delivery_id == delivery_id)
-        return int(await session.scalar(statement))
+        return int(await session.scalar(statement) or 0)
 
     async def update_delivery(self, delivery: Delivery) -> None:
         session = current_session()
