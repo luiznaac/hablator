@@ -331,7 +331,7 @@ def build_telemetry(
 
     if log_exporter is None:
         if is_test:
-            log_exporter = InMemoryLogRecordExporter()  # type: ignore[no-untyped-call]
+            log_exporter = InMemoryLogRecordExporter()
         elif console:
             log_exporter = ConsoleLogRecordExporter()
         else:
